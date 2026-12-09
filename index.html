@@ -1,1106 +1,1883 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Festa di Sara 🥂 18° COMPLEANNO</title>
-    <style>
-        :root {
-            --bg-color: #FAF4F2;
-            --card-bg: #FFFFFF;
-            --primary: #E89BA7;
-            --primary-dark: #D47B89;
-            --text-main: #1A1A1A;
-            --text-muted: #555555;
-            --border-dark: #1A1A1A;
-            --accent-soft: #FFE6E9;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FBF9F8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>18 Sara's Birthday</title>
 
-        * { 
-            box-sizing: border-box; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-        }
+  <!-- Google Fonts per il titolo calligrafico e testo pulito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            -webkit-font-smoothing: antialiased;
-            display: flex;
-            justify-content: center;
-        }
+  <!-- Librerie per ZIP foto e PDF dediche -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-        .app-container {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            background-color: var(--bg-color);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            box-shadow: 0 0 30px rgba(0,0,0,0.1);
-            padding-bottom: 105px;
-        }
+  <style>
+    :root {
+      --bg: #FBF9F8;
+      --surface: #FFFFFF;
+      --pink-soft: #FCE5E8;
+      --pink-accent: #F4C7CE;
+      --gray-active: #C8C8C8;
+      --ink: #141414;
+      --muted: #666666;
+      --border: 2.5px solid #141414;
+      --shadow: 4px 5px 0px #141414;
+      --shadow-sm: 2px 3px 0px #141414;
+    }
 
-        /* HEADER */
-        header {
-            padding: 20px 20px 16px;
-            background: var(--card-bg);
-            border-bottom: 3px solid var(--border-dark);
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
 
-        .title-area h1 {
-            font-size: 27px;
-            margin: 0;
-            color: var(--text-main);
-            font-weight: 900;
-            letter-spacing: -0.5px;
-        }
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      padding-bottom: 150px;
+      position: relative;
+    }
 
-        .title-area span {
-            font-size: 15px;
-            color: var(--primary-dark);
-            font-weight: 900;
-            letter-spacing: 0.5px;
-        }
+    /* HEADER STICKY STILE PICSART */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      padding: 10px 0 0 0;
+    }
 
-        .counters-row {
-            display: flex;
-            gap: 12px;
-            font-size: 15px;
-            font-weight: 900;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 8px;
+    }
 
-        .header-actions {
-            display: flex;
-            gap: 10px;
-        }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      cursor: pointer;
+      text-align: left;
+      max-width: 68%;
+    }
 
-        .badge-btn {
-            background: var(--card-bg);
-            color: var(--text-main);
-            border: 2px solid var(--border-dark);
-            padding: 10px 16px;
-            border-radius: 22px;
-            font-size: 15px;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 3px 3px 0px var(--border-dark);
-            transition: transform 0.1s;
-        }
+    .user-pill:active {
+      opacity: 0.75;
+    }
 
-        .badge-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: none;
-        }
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      object-fit: cover;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
 
-        /* FILTRI SUPP. */
-        .filter-bar {
-            display: flex;
-            gap: 10px;
-            margin-top: 14px;
-        }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .filter-btn {
-            flex: 1;
-            padding: 12px;
-            border-radius: 14px;
-            border: 2px solid var(--border-dark);
-            background: var(--card-bg);
-            color: var(--text-main);
-            font-size: 16px;
-            font-weight: 900;
-            cursor: pointer;
-            text-align: center;
-            box-shadow: 3px 3px 0px var(--border-dark);
-        }
+    .user-pill-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #6B6B6B;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        .filter-btn.active {
-            background: var(--primary);
-            color: white;
-        }
+    /* Pulsante SARA con angoli incorniciati */
+    .sara-btn {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid #999;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #444;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
 
-        /* FEED */
-        .feed {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
+    .sara-btn::before,
+    .sara-btn::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: var(--ink);
+      border-style: solid;
+      pointer-events: none;
+    }
 
-        .post-card {
-            background: var(--card-bg);
-            border-radius: 22px;
-            border: 3px solid var(--border-dark);
-            box-shadow: 5px 5px 0px var(--border-dark);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
+    .sara-btn::before {
+      top: -2px;
+      left: -2px;
+      border-width: 2px 0 0 2px;
+    }
 
-        .post-header {
-            padding: 16px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .sara-btn::after {
+      bottom: -2px;
+      right: -2px;
+      border-width: 0 2px 2px 0;
+    }
 
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+    /* Titolo calligrafico centrale */
+    .hero-title-wrap {
+      text-align: center;
+      padding: 4px 12px 2px;
+      position: relative;
+    }
 
-        .avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            border: 2px solid var(--border-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 20px;
-        }
+    .hero-18 {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: -8px;
+      color: var(--ink);
+      text-shadow: 1px 2px 0px rgba(0, 0, 0, 0.15);
+    }
 
-        .user-details .username {
-            font-weight: 900;
-            font-size: 19px;
-            color: var(--text-main);
-            display: block;
-        }
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--ink);
+      text-shadow: 2px 3px 3px rgba(0, 0, 0, 0.18);
+      margin: 0;
+      user-select: none;
+    }
 
-        .user-details .time {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
+    /* Contatori */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #777777;
+      letter-spacing: 0.5px;
+      margin: 4px 0 12px;
+      text-transform: uppercase;
+    }
 
-        .post-image {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            display: block;
-            cursor: pointer;
-        }
+    /* Filtri squadrati a tutta larghezza */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 0 6px 10px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: var(--bg);
+    }
 
-        .post-caption {
-            padding: 16px 18px 10px;
-            font-size: 18px;
-            font-weight: 800;
-            line-height: 1.4;
-            color: var(--text-main);
-        }
+    .filter-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      padding: 10px 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.18);
+      transition: background 0.15s, transform 0.1s;
+    }
 
-        .post-dedication-only {
-            padding: 26px 22px;
-            font-size: 20px;
-            line-height: 1.5;
-            color: var(--text-main);
-            background: var(--accent-soft);
-            border-radius: 16px;
-            margin: 14px 18px 10px;
-            font-weight: 900;
-            font-style: italic;
-            border: 2px solid var(--border-dark);
-        }
+    .filter-btn.active {
+      background: var(--gray-active);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+    }
 
-        .post-footer {
-            padding: 10px 18px 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .filter-btn:active {
+      transform: translateY(1px);
+    }
 
-        .like-btn {
-            background: none;
-            border: 2px solid var(--border-dark);
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 900;
-            color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 14px;
-            background: #FFF;
-            box-shadow: 2px 2px 0px var(--border-dark);
-        }
-        .like-btn:active {
-            transform: translate(1px, 1px);
-            box-shadow: none;
-        }
+    /* FEED CENTRALE */
+    .feed {
+      padding: 18px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
 
-        /* BARRA BOTTOM */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 480px;
-            height: 80px;
-            background: var(--card-bg);
-            border-top: 3px solid var(--border-dark);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            z-index: 20;
-        }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 15px;
-            font-weight: 900;
-            cursor: pointer;
-            flex: 1;
-        }
+    /* CARD POST STILE PICSART */
+    .post-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        .nav-item.active {
-            color: var(--text-main);
-        }
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .nav-item svg {
-            width: 32px;
-            height: 32px;
-            fill: currentColor;
-        }
+    .post-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      object-fit: cover;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
 
-        /* FAB PULSANTI AZIONE */
-        .fab-group {
-            position: fixed;
-            bottom: 95px;
-            right: 20px;
-            display: flex;
-            align-items: flex-end;
-            gap: 12px;
-            z-index: 25;
-        }
+    .post-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .fab-small {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: white;
-            border: 3px solid var(--border-dark);
-            color: var(--text-main);
-            font-size: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 4px 4px 0px var(--border-dark);
-        }
+    .post-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
 
-        .fab-main {
-            width: 76px;
-            height: 76px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            font-size: 32px;
-            border: 3px solid var(--border-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 5px 5px 0px var(--border-dark);
-            transition: transform 0.15s ease;
-        }
+    .post-author {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        .fab-main:active { transform: scale(0.92); }
+    .post-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
 
-        /* MODALI */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0,0,0,0.75);
-            backdrop-filter: blur(4px);
-            z-index: 100;
-            justify-content: center;
-            align-items: center;
-        }
+    .post-photo-wrap {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F2F2F2;
+    }
 
-        .modal-content {
-            background: var(--card-bg);
-            width: 92%;
-            max-width: 430px;
-            border-radius: 26px;
-            padding: 26px;
-            max-height: 85vh;
-            overflow-y: auto;
-            border: 3px solid var(--border-dark);
-            box-shadow: 7px 7px 0px var(--border-dark);
-        }
+    .post-photo {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
 
-        .modal-title {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--text-main);
-            margin-top: 0;
-            margin-bottom: 14px;
-        }
+    .post-caption {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 10px 12px;
+      background: var(--pink-soft);
+      border-top: 2px solid var(--ink);
+      word-break: break-word;
+    }
 
-        .modal-input {
-            width: 100%;
-            padding: 18px;
-            border-radius: 16px;
-            border: 3px solid var(--border-dark);
-            font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 14px;
-            background: var(--bg-color);
-            outline: none;
-            color: var(--text-main);
-        }
+    /* Box dedica rosa chiaro */
+    .dedica-box {
+      background: var(--pink-soft);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--ink);
+      word-break: break-word;
+    }
 
-        .preview-img-box {
-            width: 100%;
-            max-height: 280px;
-            border-radius: 16px;
-            overflow: hidden;
-            margin-bottom: 14px;
-            border: 3px solid var(--border-dark);
-        }
+    /* Footer card: Like + Commenti toggle */
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .preview-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
 
-        .char-counter {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--text-muted);
-            text-align: right;
-            margin-bottom: 14px;
-        }
+    .action-pill:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
 
-        .btn-action {
-            width: 100%;
-            padding: 18px;
-            border-radius: 16px;
-            border: 3px solid var(--border-dark);
-            background: var(--primary);
-            color: white;
-            font-size: 19px;
-            font-weight: 900;
-            cursor: pointer;
-            margin-top: 8px;
-            box-shadow: 4px 4px 0px var(--border-dark);
-        }
-        .btn-action:active {
-            transform: translate(2px, 2px);
-            box-shadow: none;
-        }
+    .action-pill.liked {
+      background: var(--pink-soft);
+    }
 
-        .btn-cancel {
-            background: #1A1A1A;
-            color: white;
-        }
+    /* Sezione commenti richiudibile */
+    .comments-drawer {
+      border-top: 1.5px dashed #CCCCCC;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        /* LIGHTBOX SCHERMO INTERO */
-        #lightbox-modal {
-            background: rgba(0,0,0,0.95);
-        }
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
 
-        #lightbox-modal img {
-            max-width: 95vw;
-            max-height: 80vh;
-            border-radius: 18px;
-            object-fit: contain;
-            border: 3px solid white;
-        }
+    .comment-item {
+      background: #F7F5F4;
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-        /* SARA ADMIN GRID & DEDICHE */
-        .admin-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 15px;
-        }
+    .comment-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
 
-        .admin-photo-card {
-            background: #FFF;
-            border: 2px solid var(--border-dark);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 2px 2px 0px var(--border-dark);
-        }
+    .comment-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      object-fit: cover;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
 
-        .admin-photo-card img {
-            width: 100%;
-            aspect-ratio: 1;
-            object-fit: cover;
-        }
+    .comment-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .sara-dedication-card {
-            background: var(--accent-soft);
-            border: 2px solid var(--border-dark);
-            padding: 14px 16px;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
+    .comment-body {
+      min-width: 0;
+      flex: 1;
+    }
 
-        input[type="file"] { display: none; }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    .comment-author {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .comment-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #222;
+      word-break: break-word;
+      margin-top: 2px;
+    }
+
+    .comment-del-btn {
+      background: none;
+      border: none;
+      color: #B00020;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .comment-input {
+      flex: 1;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .comment-send {
+      background: var(--pink-soft);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* DOPPI BOTTONI CIRCOLARI IN BASSO A DESTRA */
+    .fab-stack {
+      position: fixed;
+      bottom: 22px;
+      right: max(18px, calc(50vw - 222px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 40;
+    }
+
+    .fab-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 4px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .fab-circle:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 2px 0 var(--ink);
+    }
+
+    .fab-circle svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* MODALI GENERALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.62);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 7px 0 var(--ink);
+      padding: 20px;
+      position: relative;
+    }
+
+    .modal-card.modal-large {
+      max-width: 465px;
+      height: 86vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .close-btn {
+      background: var(--pink-soft);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      background: #FFFFFF;
+    }
+
+    .text-area {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--pink-accent);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .btn-primary:active {
+      transform: translate(1px, 1px);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #FFD6DC;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      color: #900018;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      color: #B00020;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* Avatar picker */
+    .avatar-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .avatar-preview-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-preview-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Scelta rapida fotocamera */
+    .camera-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .choice-box {
+      background: var(--pink-soft);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Area Sara Admin */
+    .admin-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .admin-exports {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .admin-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--gray-active);
+    }
+
+    .admin-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .admin-list.compact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .admin-item {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .admin-item img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+    }
+
+    /* Lightbox */
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      border: 3px solid #FFFFFF;
+      border-radius: 12px;
+    }
+  </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header>
+      <div class="top-bar">
+        <button class="user-pill" id="openProfileBtn" title="I miei post e profilo">
+          <div class="avatar-circle" id="headerAvatar">?</div>
+          <span class="user-pill-name" id="headerUserName">NOME UTENTE</span>
+        </button>
 
-    <div class="app-container">
-        <!-- HEADER -->
-        <header>
-            <div class="header-top">
-                <div class="title-area">
-                    <h1>Festa di Sara 💕</h1>
-                    <span>18° COMPLEANNO</span>
-                </div>
-                <div class="header-actions">
-                    <button class="badge-btn" onclick="openMyPostsModal()">👤 I Miei Post</button>
-                    <button class="badge-btn" onclick="openSaraModal()">👑 SARA</button>
-                </div>
+        <button class="sara-btn" id="openSaraBtn">
+          <span>SARA</span>
+          <span>🔒</span>
+        </button>
+      </div>
+
+      <div class="hero-title-wrap">
+        <div class="hero-18">18</div>
+        <h1 class="hero-script">Sara's Birthday</h1>
+      </div>
+
+      <div class="stats-bar">
+        <span>📸 <span id="statPosts">0</span> POST</span>
+        <span>-</span>
+        <span>👤 <span id="statUsers">0</span> UTENTI</span>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">TUTTO</button>
+        <button class="filter-btn" data-filter="photo">FOTO</button>
+        <button class="filter-btn" data-filter="dedica">DEDICHE</button>
+      </div>
+    </header>
+
+    <!-- FEED -->
+    <main class="feed" id="feedContainer">
+      <div class="empty-state">Caricamento ricordi in corso...</div>
+    </main>
+
+    <!-- DOPPI PULSANTI FLOATING IN BASSO A DESTRA -->
+    <div class="fab-stack">
+      <button class="fab-circle" id="fabCameraBtn" aria-label="Aggiungi foto">
+        <!-- Icona fotocamera -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+      </button>
+
+      <button class="fab-circle" id="fabWriteBtn" aria-label="Scrivi dedica">
+        <!-- Icona scrittura / matita -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Input nascosti per fotocamera, galleria e avatar -->
+  <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden />
+  <input type="file" id="inputGallery" accept="image/*" hidden />
+  <input type="file" id="inputAvatar" accept="image/*" hidden />
+
+  <!-- 1. MODALE REGISTRAZIONE / AGGIORNAMENTO NOME E COGNOME + FOTO PROFILO -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="authModalTitle">Benvenuto alla Festa! 🥂</h2>
+      </div>
+      <p id="authModalDesc" style="font-size:13px; font-weight:600; color:#444; margin-top:0;">
+        Inserisci <strong>Nome e Cognome</strong> e scegli una foto profilo per condividere ricordi con Sara.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label">Foto Profilo (opzionale)</label>
+        <div class="avatar-picker-row">
+          <div class="avatar-preview-lg" id="regAvatarPreview">📷</div>
+          <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+            <button type="button" class="btn-secondary" id="pickRegAvatarBtn">Scegli Foto Profilo</button>
+            <span style="font-size:11px; color:#666; font-weight:600;">Comparirà accanto al tuo nome nei post.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Nome e Cognome *</label>
+        <input type="text" id="regFullNameInput" class="text-input" placeholder="Es. Giulia Rossi" maxlength="40" />
+        <div class="error-msg" id="regNameError">Inserisci sia il Nome che il Cognome (es. Marco Bianchi).</div>
+      </div>
+
+      <button type="button" class="btn-primary" id="saveAuthBtn">Entra nella Festa ✨</button>
+    </div>
+  </div>
+
+  <!-- 2. MODALE SCELTA RAPIDA FOTOCAMERA -->
+  <div class="modal-backdrop" id="cameraChoiceModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Aggiungi una Foto 📸</h2>
+        <button class="close-btn" data-close="cameraChoiceModal">✕</button>
+      </div>
+      <div class="camera-choice-grid">
+        <button type="button" class="choice-box" id="chooseTakePhotoBtn">
+          <span style="font-size:32px;">📷</span>
+          <span>Scatta foto</span>
+        </button>
+        <button type="button" class="choice-box" id="chooseGalleryBtn">
+          <span style="font-size:32px;">🖼️</span>
+          <span>Scegli da galleria</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MODALE ANTEPRIMA E PUBBLICAZIONE FOTO -->
+  <div class="modal-backdrop" id="photoPreviewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Pubblica Foto ✨</h2>
+        <button class="close-btn" data-close="photoPreviewModal">✕</button>
+      </div>
+      <div style="border:2px solid #141414; border-radius:12px; overflow:hidden; margin-bottom:12px;">
+        <img id="photoPreviewImg" src="" alt="Anteprima" style="width:100%; max-height:300px; object-fit:cover; display:block;" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">Didascalia (facoltativa)</label>
+        <input type="text" id="photoCaptionInput" class="text-input" placeholder="Scrivi un pensiero su questo scatto..." maxlength="140" />
+      </div>
+      <button type="button" class="btn-primary" id="publishPhotoBtn">Pubblica nel Feed 🚀</button>
+    </div>
+  </div>
+
+  <!-- 4. MODALE SCRIVI DEDICA -->
+  <div class="modal-backdrop" id="dedicaModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Scrivi una Dedica 💌</h2>
+        <button class="close-btn" data-close="dedicaModal">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Il tuo messaggio per i 18 anni di Sara</label>
+        <textarea id="dedicaTextInput" class="text-area" placeholder="Auguri Sara! Ti auguro..." maxlength="280"></textarea>
+      </div>
+      <button type="button" class="btn-primary" id="publishDedicaBtn">Invia Dedica 💖</button>
+    </div>
+  </div>
+
+  <!-- 5. MODALE AMPIA: IL MIO PROFILO & I MIEI POST -->
+  <div class="modal-backdrop" id="myProfileModal">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h2 class="modal-title">Il Mio Profilo e Post 👤</h2>
+        <button class="close-btn" data-close="myProfileModal">✕</button>
+      </div>
+
+      <div style="overflow-y:auto; flex:1; padding-right:2px;">
+        <!-- Modifica profilo -->
+        <div style="background:var(--bg); border:2px solid var(--ink); border-radius:14px; padding:12px; margin-bottom:16px;">
+          <div class="avatar-picker-row" style="border:none; padding:0; margin-bottom:10px;">
+            <div class="avatar-preview-lg" id="editAvatarPreview">?</div>
+            <div style="flex:1;">
+              <button type="button" class="btn-secondary" id="changeProfileAvatarBtn" style="width:100%;">Cambia Foto Profilo</button>
+              <div style="font-size:11px; color:#555; font-weight:600; margin-top:4px;">Aggiorna anche i post già pubblicati.</div>
             </div>
-            
-            <div class="counters-row">
-                <span id="live-counter-text">✨ 0 Ricordi</span>
-                <span>•</span>
-                <span id="users-counter-text">👥 0 utenti</span>
-            </div>
+          </div>
 
-            <!-- FILTRI SUPP. -->
-            <div class="filter-bar">
-                <button class="filter-btn active" id="f-all" onclick="setFilter('all')">✨ Tutte</button>
-                <button class="filter-btn" id="f-photos" onclick="setFilter('photos')">📷 Foto</button>
-                <button class="filter-btn" id="f-dedications" onclick="setFilter('dedications')">💌 Dediche</button>
-            </div>
-        </header>
-
-        <!-- FEED PRINCIPALE -->
-        <div class="feed" id="main-feed">
-            <div style="text-align: center; color: var(--text-muted); font-weight:800; font-size: 17px; padding: 40px 0;">Caricamento bacheca... ✨</div>
+          <div class="field-group" style="margin-bottom:8px;">
+            <label class="field-label">Nome e Cognome</label>
+            <input type="text" id="editFullNameInput" class="text-input" maxlength="40" />
+            <div class="error-msg" id="editNameError">Inserisci sia Nome che Cognome.</div>
+          </div>
+          <button type="button" class="btn-primary" id="updateProfileBtn" style="padding:10px;">Salva Modifiche Profilo</button>
         </div>
 
-        <!-- FAB BOTTONI D'AZIONE -->
-        <div class="fab-group">
-            <label class="fab-small" id="gallery-label" title="Carica da galleria" onclick="return ensureUserIdentified();">
-                📁
-                <input type="file" id="gallery-input" accept="image/*" onchange="handleImageSelect(event)">
-            </label>
-
-            <label class="fab-main" id="camera-label" title="Scatta foto" onclick="return ensureUserIdentified();">
-                📷
-                <input type="file" id="camera-input" accept="image/*" capture="environment" onchange="handleImageSelect(event)">
-            </label>
-
-            <button class="fab-main" id="dedication-fab" style="display: none;" onclick="openDedicationModal()">
-                ✏️
-            </button>
-        </div>
-
-        <!-- BOTTOM NAV -->
-        <div class="bottom-nav">
-            <button class="nav-item active" id="nav-foto" onclick="switchTab('foto')">
-                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 4v10h16V8H4zm5 3l2.5 3.01L14.5 11l4.5 6H5l4-5z"/></svg>
-                Foto
-            </button>
-            <button class="nav-item" id="nav-dediche" onclick="switchTab('dediche')">
-                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                Dediche
-            </button>
-        </div>
+        <h3 style="font-size:14px; font-weight:900; margin:0 0 10px; text-transform:uppercase;">I Miei Post Pubblicati</h3>
+        <div id="myPostsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- MODALE BENVENUTO / INSTALLAZIONE QR CODE -->
-    <div class="modal" id="welcome-modal" style="display: none;">
-        <div class="modal-content" style="text-align: center;">
-            <h3 class="modal-title" style="font-size: 26px;">Benvenuti alla Festa! 🎉</h3>
-            <p style="color: var(--text-muted); font-size: 16px; font-weight: 800; line-height: 1.5; margin-bottom: 20px;">
-                Salva subito l'app sulla tua schermata Home per averla a portata di mano durante la festa di Sara! 🥂
-            </p>
-            
-            <div id="ios-install-guide" style="background: var(--accent-soft); border: 2px solid var(--border-dark); padding: 16px; border-radius: 16px; margin-bottom: 20px; text-align: left; display: none;">
-                <p style="margin: 0 0 8px; font-weight: 900; font-size: 16px;">📱 Per iPhone (Safari):</p>
-                <p style="margin: 0; font-size: 15px; font-weight: 800; line-height: 1.4;">
-                    1. Tocca il tasto <strong>Condividi</strong> ⎋ in basso al browser.<br>
-                    2. Scorri e seleziona <strong>"Aggiungi alla schermata Home"</strong> ➕.
-                </p>
-            </div>
-
-            <button class="btn-action" id="android-install-btn" style="display: none; background: #4A7C59; margin-bottom: 12px;">📥 Installa App sulla Home</button>
-            <button class="btn-action" onclick="closeWelcomeModal()">✨ Continua alla Festa</button>
-        </div>
+  <!-- 6. MODALE PIN SARA -->
+  <div class="modal-backdrop" id="saraPinModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Area Riservata SARA 🔒</h2>
+        <button class="close-btn" data-close="saraPinModal">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Inserisci il PIN Segreto</label>
+        <input type="password" inputmode="numeric" id="saraPinInput" class="text-input" placeholder="••••" maxlength="8" />
+        <div class="error-msg" id="saraPinError">PIN errato. Riprova.</div>
+      </div>
+      <button type="button" class="btn-primary" id="unlockSaraBtn">Accedi</button>
     </div>
+  </div>
 
-    <!-- MODALE REGISTRAZIONE NOME -->
-    <div class="modal" id="name-modal">
-        <div class="modal-content">
-            <h3 class="modal-title">Come ti chiami? ✨</h3>
-            <p style="color: var(--text-muted); font-size: 17px; font-weight:800; margin-bottom: 16px;">Inserisci il tuo nome per firmare le tue foto e le tue dediche per Sara.</p>
-            <input type="text" id="user-name-input" class="modal-input" placeholder="Il tuo nome (es. Chiara)">
-            <button class="btn-action" onclick="saveUserName()">Salva e Continua</button>
+  <!-- 7. MODALE AREA RISERVATA SARA -->
+  <div class="modal-backdrop" id="saraAdminModal">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h2 class="modal-title">Gestione Festa Sara 👑</h2>
+        <button class="close-btn" data-close="saraAdminModal">✕</button>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="admin-exports">
+          <button type="button" class="btn-secondary" id="downloadZipBtn">📦 Scarica Foto ZIP</button>
+          <button type="button" class="btn-secondary" id="downloadPdfBtn">📄 Scarica Dediche PDF</button>
         </div>
-    </div>
 
-    <!-- MODALE ANTEPRIMA PUBBLICAZIONE FOTO -->
-    <div class="modal" id="publish-photo-modal">
-        <div class="modal-content">
-            <h3 class="modal-title">Pubblica Foto 📷</h3>
-            <div class="preview-img-box">
-                <img id="photo-preview-img" src="" alt="Anteprima">
-            </div>
-            <textarea id="photo-caption-input" class="modal-input" rows="3" maxlength="120" placeholder="Scrivi una frase o dedica per Sara... (Opzionale)" oninput="updateCharCount()"></textarea>
-            <div class="char-counter"><span id="char-count">0</span>/120</div>
-            
-            <button class="btn-action" id="publish-btn" onclick="publishPhoto()">PUBBLICA</button>
-            <button class="btn-action btn-cancel" style="margin-top: 10px;" onclick="closeModal('publish-photo-modal')">Annulla</button>
+        <input type="text" id="adminSearchInput" class="text-input" style="padding:8px 10px; font-size:13px;" placeholder="🔍 Cerca per nome utente o testo..." />
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div class="admin-filters">
+            <button type="button" class="chip-btn active" data-admin-filter="all">Tutti</button>
+            <button type="button" class="chip-btn" data-admin-filter="photo">Solo Foto</button>
+            <button type="button" class="chip-btn" data-admin-filter="dedica">Solo Dediche</button>
+          </div>
+          <button type="button" class="chip-btn" id="toggleCompactBtn">⊞ Vista Griglia</button>
         </div>
+
+        <!-- Cambio PIN segreto -->
+        <details style="background:var(--bg); border:1.5px solid var(--ink); border-radius:10px; padding:6px 10px;">
+          <summary style="font-size:12px; font-weight:800; cursor:pointer;">🔑 Cambia PIN Area Sara</summary>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <input type="text" inputmode="numeric" id="newSaraPinInput" class="text-input" style="padding:6px 8px; font-size:13px;" placeholder="Nuovo PIN (es. 1805)" maxlength="8" />
+            <button type="button" class="btn-secondary" id="saveNewPinBtn">Salva</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="admin-list" id="adminPostsList"></div>
     </div>
+  </div>
 
-    <!-- MODALE NUOVA DEDICA TESTUALE -->
-    <div class="modal" id="dedication-modal">
-        <div class="modal-content">
-            <h3 class="modal-title">Lascia una Dedica 💌</h3>
-            <textarea id="dedication-text-input" class="modal-input" rows="4" maxlength="250" placeholder="Scrivi il tuo messaggio di auguri per i 18 anni di Sara..."></textarea>
-            <button class="btn-action" onclick="publishDedication()">Invia Dedica</button>
-            <button class="btn-action btn-cancel" style="margin-top: 10px;" onclick="closeModal('dedication-modal')">Annulla</button>
-        </div>
+  <!-- 8. LIGHTBOX FOTO -->
+  <div class="modal-backdrop" id="lightboxModal" style="background:rgba(0,0,0,0.9);">
+    <div style="position:relative; text-align:center;">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Foto ingrandita" />
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-secondary" data-close="lightboxModal">Chiudi ✕</button>
+      </div>
     </div>
+  </div>
 
-    <!-- MODALE I MIEI POST -->
-    <div class="modal" id="my-posts-modal">
-        <div class="modal-content">
-            <h3 class="modal-title">I Miei Ricordi 👤</h3>
-            <div id="my-posts-list" style="display:flex; flex-direction:column; gap:14px;"></div>
-            <button class="btn-action btn-cancel" style="margin-top: 18px;" onclick="closeModal('my-posts-modal')">Chiudi</button>
-        </div>
-    </div>
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      onSnapshot, query, orderBy, serverTimestamp, writeBatch, getDocs, setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    <!-- MODALE AREA SARA ADMIN -->
-    <div class="modal" id="sara-modal">
-        <div class="modal-content">
-            <h3 class="modal-title">Area Riservata Sara 👑</h3>
-            
-            <div id="sara-login-box">
-                <p style="color: var(--text-muted); font-size: 17px; font-weight: 800;">Inserisci il tuo PIN per accedere alle opzioni esclusive.</p>
-                <input type="password" id="sara-pin-input" class="modal-input" placeholder="PIN (default 0000)" maxlength="8">
-                <button class="btn-action" onclick="checkSaraPin()">Accedi</button>
-            </div>
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyDzsK0ahLujhQfkOZs1AfxArsWOr0_la3o",
+      authDomain: "compleanno-sara-b1b27.firebaseapp.com",
+      projectId: "compleanno-sara-b1b27",
+      storageBucket: "compleanno-sara-b1b27.firebasestorage.app",
+      messagingSenderId: "471627524163",
+      appId: "1:471627524163:web:ed3dbe0532a0c4cb638cf6",
+      measurementId: "G-SWGHVCWCBM"
+    };
 
-            <div id="sara-panel-box" style="display: none;">
-                <button class="btn-action" style="background:#4A7C59;" onclick="downloadZipAll()">📦 Scarica Tutte le Foto in ZIP</button>
-                
-                <hr style="margin: 22px 0; border: none; border-top: 3px solid var(--border-dark);">
-                
-                <h4 style="margin:0 0 10px; font-size: 20px; font-weight:900; color: var(--text-main);">Tutte le Dediche Ricevute 💌</h4>
-                <div id="sara-dedications-list" style="max-height: 220px; overflow-y: auto; margin-bottom: 20px;"></div>
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const postsCol = collection(db, "posts");
+    const settingsDoc = doc(db, "settings", "sara_config");
 
-                <hr style="margin: 22px 0; border: none; border-top: 3px solid var(--border-dark);">
+    // Reset vecchi PIN locali per garantire 0000 all'avvio
+    localStorage.removeItem("sara_admin_pin");
+    let currentSaraPin = "0000";
 
-                <h4 style="margin:0 0 10px; font-size: 20px; font-weight:900; color: var(--text-main);">Cambia PIN</h4>
-                <input type="password" id="new-pin-input" class="modal-input" placeholder="Nuovo PIN">
-                <button class="btn-action" style="padding:14px; font-size:17px;" onclick="changePin()">Aggiorna PIN</button>
+    // Ascolta eventuale PIN personalizzato salvato su Firestore
+    onSnapshot(settingsDoc, (snap) => {
+      if (snap.exists() && snap.data().pin) {
+        currentSaraPin = String(snap.data().pin);
+      } else {
+        currentSaraPin = "0000";
+      }
+    });
 
-                <h4 style="margin:22px 0 10px; font-size: 20px; font-weight:900; color: var(--text-main);">Galleria Foto Completa (Con Elimina)</h4>
-                <div class="admin-grid" id="sara-gallery-grid"></div>
-            </div>
+    // Stato utente locale
+    let userProfile = JSON.parse(localStorage.getItem("sara_party_user") || "null");
+    // Recupero compatibilità con vecchia chiave nome se esistente
+    const legacyName = localStorage.getItem("guestName") || localStorage.getItem("sara_guest_name");
+    if (!userProfile && legacyName) {
+      userProfile = {
+        uid: "usr_" + Math.random().toString(36).slice(2, 11),
+        fullName: legacyName.trim(),
+        avatar: ""
+      };
+    }
 
-            <button class="btn-action btn-cancel" style="margin-top: 18px;" onclick="closeModal('sara-modal')">Chiudi</button>
-        </div>
-    </div>
+    let likedPosts = JSON.parse(localStorage.getItem("sara_liked_posts") || "[]");
+    let allPosts = [];
+    let currentFilter = "all";
+    let adminFilter = "all";
+    let adminCompact = false;
+    let openCommentThreads = new Set();
+    let pendingPhotoBase64 = "";
+    let pendingAvatarMode = "register"; // "register" o "edit"
+    let tempRegAvatar = "";
 
-    <!-- MODALE LIGHTBOX FOTO FULLSCREEN -->
-    <div class="modal" id="lightbox-modal" onclick="closeModal('lightbox-modal')">
-        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
-            <img id="lightbox-img" src="" alt="Foto Schermo Intero">
-            <div id="lightbox-caption" style="color:white; font-size:18px; font-weight:900; text-align:center; padding: 0 15px;"></div>
-        </div>
-    </div>
+    // Helper validazione Nome e Cognome (almeno 2 parole valide)
+    function isValidFullName(name) {
+      const cleaned = (name || "").trim().replace(/\s+/g, " ");
+      const parts = cleaned.split(" ");
+      return parts.length >= 2 && parts[0].length >= 2 && parts[1].length >= 2;
+    }
 
-    <!-- LOGICA E FIREBASE -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, increment, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+    function getInitials(name) {
+      if (!name) return "?";
+      const parts = name.trim().split(/\s+/);
+      return parts.slice(0, 2).map(p => p[0].toUpperCase()).join("");
+    }
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDzsK0ahLujhQfkOZs1AfxArsWOr0_la3o",
-            authDomain: "compleanno-sara-b1b27.firebaseapp.com",
-            projectId: "compleanno-sara-b1b27",
-            storageBucket: "compleanno-sara-b1b27.firebasestorage.app",
-            messagingSenderId: "471627524163",
-            appId: "1:471627524163:web:ed3dbe0532a0c4cb638cf6",
-            measurementId: "G-SWGHVCWCBM"
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "Adesso";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    // Compressione immagini (leggera per avatar, bilanciata per foto feed)
+    function compressImage(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
         };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        let currentUser = localStorage.getItem("sara_app_username") || "";
-        let currentSaraPin = localStorage.getItem("sara_app_pin") || "0000";
-        let tempCompressedImage = null;
-        let allPostsCache = [];
-        let activeFilter = 'all';
-        let deferredPrompt = null;
-
-        window.addEventListener("DOMContentLoaded", () => {
-            initRealtimeFeed();
-            checkWelcomeModal();
-        });
-
-        // ASCOLTO IN TEMPO REALE CON ONSNAPSHOT
-        function initRealtimeFeed() {
-            try {
-                const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-                onSnapshot(q, (snapshot) => {
-                    allPostsCache = [];
-                    snapshot.forEach(d => {
-                        allPostsCache.push({ id: d.id, ...d.data() });
-                    });
-                    
-                    document.getElementById("live-counter-text").innerText = `✨ ${allPostsCache.length} Ricordi`;
-                    updateUniqueUsersCount();
-                    renderFeed();
-
-                    // Se l'area Sara è aperta, aggiorna i contenuti in tempo reale
-                    const saraPanel = document.getElementById("sara-panel-box");
-                    if (saraPanel && saraPanel.style.display === "block") {
-                        renderSaraContent();
-                    }
-                    
-                    // Se la modale "I miei post" è aperta, aggiornala
-                    const myPostsModal = document.getElementById("my-posts-modal");
-                    if (myPostsModal && myPostsModal.style.display === "flex") {
-                        renderMyPostsList();
-                    }
-                }, (err) => {
-                    console.error("Errore feed real-time:", err);
-                });
-            } catch (err) {
-                console.error("Errore inizializzazione feed:", err);
-            }
+    // Aggiorna UI barra superiore
+    function updateHeaderUI() {
+      const nameEl = document.getElementById("headerUserName");
+      const avEl = document.getElementById("headerAvatar");
+      if (userProfile && userProfile.fullName) {
+        nameEl.textContent = userProfile.fullName.toUpperCase();
+        if (userProfile.avatar) {
+          avEl.innerHTML = `<img src="${userProfile.avatar}" alt="Avatar" />`;
+        } else {
+          avEl.textContent = getInitials(userProfile.fullName);
         }
+      } else {
+        nameEl.textContent = "NOME UTENTE";
+        avEl.textContent = "?";
+      }
+    }
 
-        function checkWelcomeModal() {
-            const hasSeenWelcome = localStorage.getItem("sara_welcomed");
-            if (!hasSeenWelcome) {
-                const ua = navigator.userAgent || navigator.vendor || window.opera;
-                const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    // Controllo ingresso: blocca chi non ha Nome e Cognome (incluso chi aveva solo "Angie")
+    function enforceIdentityCheck() {
+      updateHeaderUI();
+      if (!userProfile || !isValidFullName(userProfile.fullName)) {
+        const modal = document.getElementById("authModal");
+        const input = document.getElementById("regFullNameInput");
+        const title = document.getElementById("authModalTitle");
+        const desc = document.getElementById("authModalDesc");
 
-                if (isIos) {
-                    document.getElementById("ios-install-guide").style.display = "block";
-                }
-                document.getElementById("welcome-modal").style.display = "flex";
-            } else {
-                if (!currentUser) {
-                    document.getElementById("name-modal").style.display = "flex";
-                }
-            }
+        if (userProfile && userProfile.fullName) {
+          title.textContent = "Completa il tuo Profilo ✨";
+          desc.innerHTML = `Ciao <strong>${escapeHtml(userProfile.fullName)}</strong>! Per continuare aggiungi anche il tuo <strong>Cognome</strong> e (se vuoi) una foto profilo: aggiorneremo in automatico anche i tuoi post precedenti.`;
+          input.value = userProfile.fullName + " ";
+          tempRegAvatar = userProfile.avatar || "";
+        } else {
+          input.value = "";
+          tempRegAvatar = "";
         }
+        renderAvatarPreview("regAvatarPreview", tempRegAvatar, input.value);
+        modal.classList.add("open");
+      }
+    }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const installBtn = document.getElementById("android-install-btn");
-            installBtn.style.display = "block";
-            installBtn.onclick = async () => {
-                installBtn.style.display = 'none';
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                deferredPrompt = null;
+    function renderAvatarPreview(elId, avatarData, fallbackName) {
+      const el = document.getElementById(elId);
+      if (avatarData) {
+        el.innerHTML = `<img src="${avatarData}" alt="Avatar" />`;
+      } else {
+        el.textContent = fallbackName ? getInitials(fallbackName) : "📷";
+      }
+    }
+
+    // Aggiorna in batch tutti i vecchi post e commenti quando cambia nome o foto profilo
+    async function syncUserPostsAndComments(oldName, oldUid, newProfile) {
+      const snap = await getDocs(postsCol);
+      const batch = writeBatch(db);
+      let hasChanges = false;
+
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        const isOwner = (oldUid && data.userId === oldUid) ||
+                        (oldName && (data.author || "").trim().toLowerCase() === oldName.trim().toLowerCase());
+
+        let updatedComments = Array.isArray(data.comments) ? [...data.comments] : [];
+        let commentsChanged = false;
+
+        updatedComments = updatedComments.map((c) => {
+          const isCommentOwner = (oldUid && c.userId === oldUid) ||
+                                 (oldName && (c.author || "").trim().toLowerCase() === oldName.trim().toLowerCase());
+          if (isCommentOwner) {
+            commentsChanged = true;
+            return {
+              ...c,
+              userId: newProfile.uid,
+              author: newProfile.fullName,
+              avatar: newProfile.avatar || ""
             };
+          }
+          return c;
         });
 
-        window.closeWelcomeModal = function() {
-            localStorage.setItem("sara_welcomed", "true");
-            document.getElementById("welcome-modal").style.display = "none";
-            if (!currentUser) {
-                document.getElementById("name-modal").style.display = "flex";
-            }
-        };
-
-        window.ensureUserIdentified = function() {
-            if (!currentUser) {
-                document.getElementById("name-modal").style.display = "flex";
-                return false;
-            }
-            return true;
+        if (isOwner || commentsChanged) {
+          hasChanges = true;
+          const patch = {};
+          if (isOwner) {
+            patch.userId = newProfile.uid;
+            patch.author = newProfile.fullName;
+            patch.avatar = newProfile.avatar || "";
+          }
+          if (commentsChanged) {
+            patch.comments = updatedComments;
+          }
+          batch.update(doc(db, "posts", docSnap.id), patch);
         }
+      });
 
-        window.saveUserName = function() {
-            const input = document.getElementById("user-name-input").value.trim();
-            if (input) {
-                currentUser = input;
-                localStorage.setItem("sara_app_username", currentUser);
-                closeModal("name-modal");
-                updateUniqueUsersCount();
-            }
-        };
+      if (hasChanges) {
+        await batch.commit();
+      }
+    }
 
-        window.switchTab = function(tab) {
-            document.getElementById("nav-foto").classList.toggle("active", tab === 'foto');
-            document.getElementById("nav-dediche").classList.toggle("active", tab === 'dediche');
+    // Salvataggio registrazione iniziale / completamento profilo
+    document.getElementById("pickRegAvatarBtn").addEventListener("click", () => {
+      pendingAvatarMode = "register";
+      document.getElementById("inputAvatar").click();
+    });
 
-            const cameraLabel = document.getElementById("camera-label");
-            const galleryLabel = document.getElementById("gallery-label");
-            const dedicationFab = document.getElementById("dedication-fab");
+    document.getElementById("saveAuthBtn").addEventListener("click", async () => {
+      const rawName = document.getElementById("regFullNameInput").value;
+      const errEl = document.getElementById("regNameError");
 
-            if (tab === 'foto') {
-                cameraLabel.style.display = 'flex';
-                galleryLabel.style.display = 'flex';
-                dedicationFab.style.display = 'none';
-                setFilter('photos');
-            } else {
-                cameraLabel.style.display = 'none';
-                galleryLabel.style.display = 'none';
-                dedicationFab.style.display = 'flex';
-                setFilter('dedications');
-            }
-        };
+      if (!isValidFullName(rawName)) {
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
 
-        window.setFilter = function(filter) {
-            activeFilter = filter;
-            document.getElementById("f-all").classList.toggle("active", filter === 'all');
-            document.getElementById("f-photos").classList.toggle("active", filter === 'photos');
-            document.getElementById("f-dedications").classList.toggle("active", filter === 'dedications');
-            renderFeed();
-        };
+      const cleanName = rawName.trim().replace(/\s+/g, " ");
+      const oldName = userProfile ? userProfile.fullName : "";
+      const oldUid = userProfile ? userProfile.uid : "";
 
-        function updateUniqueUsersCount() {
-            const uniqueUsers = new Set(allPostsCache.map(p => p.userName).filter(Boolean));
-            if (currentUser && !uniqueUsers.has(currentUser)) {
-                uniqueUsers.add(currentUser);
-            }
-            document.getElementById("users-counter-text").innerText = `👥 ${uniqueUsers.size} utenti`;
+      userProfile = {
+        uid: oldUid || ("usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+        fullName: cleanName,
+        avatar: tempRegAvatar || (userProfile ? userProfile.avatar : "")
+      };
+
+      localStorage.setItem("sara_party_user", JSON.stringify(userProfile));
+      updateHeaderUI();
+      document.getElementById("authModal").classList.remove("open");
+
+      if (oldName || oldUid) {
+        await syncUserPostsAndComments(oldName, oldUid, userProfile);
+      }
+    });
+
+    // Gestione upload avatar (sia in registrazione che in modifica profilo)
+    document.getElementById("inputAvatar").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const compressed = await compressImage(file, 160, 0.72);
+      if (pendingAvatarMode === "register") {
+        tempRegAvatar = compressed;
+        renderAvatarPreview("regAvatarPreview", compressed, document.getElementById("regFullNameInput").value);
+      } else {
+        userProfile.avatar = compressed;
+        localStorage.setItem("sara_party_user", JSON.stringify(userProfile));
+        renderAvatarPreview("editAvatarPreview", compressed, userProfile.fullName);
+        updateHeaderUI();
+        await syncUserPostsAndComments(userProfile.fullName, userProfile.uid, userProfile);
+      }
+    });
+
+    // Apri modale Profilo & I Miei Post
+    document.getElementById("openProfileBtn").addEventListener("click", () => {
+      if (!userProfile || !isValidFullName(userProfile.fullName)) {
+        enforceIdentityCheck();
+        return;
+      }
+      document.getElementById("editFullNameInput").value = userProfile.fullName;
+      document.getElementById("editNameError").style.display = "none";
+      renderAvatarPreview("editAvatarPreview", userProfile.avatar, userProfile.fullName);
+      renderMyPosts();
+      document.getElementById("myProfileModal").classList.add("open");
+    });
+
+    document.getElementById("changeProfileAvatarBtn").addEventListener("click", () => {
+      pendingAvatarMode = "edit";
+      document.getElementById("inputAvatar").click();
+    });
+
+    document.getElementById("updateProfileBtn").addEventListener("click", async () => {
+      const rawName = document.getElementById("editFullNameInput").value;
+      const errEl = document.getElementById("editNameError");
+      if (!isValidFullName(rawName)) {
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+
+      const oldName = userProfile.fullName;
+      const cleanName = rawName.trim().replace(/\s+/g, " ");
+      userProfile.fullName = cleanName;
+      localStorage.setItem("sara_party_user", JSON.stringify(userProfile));
+      updateHeaderUI();
+
+      await syncUserPostsAndComments(oldName, userProfile.uid, userProfile);
+      renderMyPosts();
+      alert("Profilo e post precedenti aggiornati! ✨");
+    });
+
+    function renderMyPosts() {
+      const list = document.getElementById("myPostsList");
+      const mine = allPosts.filter(p =>
+        (p.userId && p.userId === userProfile.uid) ||
+        ((p.author || "").trim().toLowerCase() === userProfile.fullName.trim().toLowerCase())
+      );
+
+      if (mine.length === 0) {
+        list.innerHTML = `<div class="empty-state" style="padding:20px;">Non hai ancora pubblicato foto o dediche.</div>`;
+        return;
+      }
+
+      list.innerHTML = mine.map(p => {
+        const isPhoto = p.type === "photo" || !!p.image;
+        const currentText = isPhoto ? (p.caption || "") : (p.text || p.dedica || "");
+        return `
+          <div class="post-card" style="box-shadow:3px 4px 0 #141414; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; font-weight:800; color:#666;">${isPhoto ? "📸 FOTO" : "💌 DEDICA"} • ${formatTime(p.createdAt)}</span>
+              <button type="button" class="btn-danger" onclick="window.deleteMyPost('${p.id}')">Elimina 🗑️</button>
+            </div>
+            ${isPhoto ? `<img src="${p.image}" style="width:100%; max-height:200px; object-fit:cover; border-radius:10px; border:2px solid #141414;" />` : ""}
+            <div class="field-group" style="margin-bottom:4px;">
+              <label class="field-label">${isPhoto ? "Modifica Didascalia" : "Modifica Dedica"}</label>
+              <input type="text" id="edit_text_${p.id}" class="text-input" style="padding:8px 10px; font-size:13px;" value="${escapeHtml(currentText)}" maxlength="${isPhoto ? 140 : 280}" />
+            </div>
+            <button type="button" class="btn-secondary" onclick="window.saveMyPostEdit('${p.id}', ${isPhoto})">Salva Testo ✓</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.saveMyPostEdit = async (postId, isPhoto) => {
+      const input = document.getElementById(`edit_text_${postId}`);
+      if (!input) return;
+      const newVal = input.value.trim();
+      if (!isPhoto && !newVal) {
+        alert("La dedica non può essere vuota.");
+        return;
+      }
+      const patch = isPhoto ? { caption: newVal } : { text: newVal };
+      await updateDoc(doc(db, "posts", postId), patch);
+      alert("Modifica salvata! ✓");
+    };
+
+    window.deleteMyPost = async (postId) => {
+      if (!confirm("Vuoi davvero eliminare questo post?")) return;
+      await deleteDoc(doc(db, "posts", postId));
+      renderMyPosts();
+    };
+
+    // BOTTONI FLOATING: FOTOCAMERA (con scelta rapida) E SCRITTURA
+    document.getElementById("fabCameraBtn").addEventListener("click", () => {
+      if (!userProfile || !isValidFullName(userProfile.fullName)) {
+        enforceIdentityCheck();
+        return;
+      }
+      document.getElementById("cameraChoiceModal").classList.add("open");
+    });
+
+    document.getElementById("chooseTakePhotoBtn").addEventListener("click", () => {
+      document.getElementById("cameraChoiceModal").classList.remove("open");
+      document.getElementById("inputCamera").click();
+    });
+
+    document.getElementById("chooseGalleryBtn").addEventListener("click", () => {
+      document.getElementById("cameraChoiceModal").classList.remove("open");
+      document.getElementById("inputGallery").click();
+    });
+
+    async function handlePhotoSelected(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      pendingPhotoBase64 = await compressImage(file, 1080, 0.78);
+      document.getElementById("photoPreviewImg").src = pendingPhotoBase64;
+      document.getElementById("photoCaptionInput").value = "";
+      document.getElementById("photoPreviewModal").classList.add("open");
+    }
+
+    document.getElementById("inputCamera").addEventListener("change", handlePhotoSelected);
+    document.getElementById("inputGallery").addEventListener("change", handlePhotoSelected);
+
+    document.getElementById("publishPhotoBtn").addEventListener("click", async () => {
+      if (!pendingPhotoBase64) return;
+      const btn = document.getElementById("publishPhotoBtn");
+      btn.disabled = true;
+      btn.textContent = "Pubblicazione...";
+
+      try {
+        const caption = document.getElementById("photoCaptionInput").value.trim();
+        await addDoc(postsCol, {
+          type: "photo",
+          userId: userProfile.uid,
+          author: userProfile.fullName,
+          avatar: userProfile.avatar || "",
+          image: pendingPhotoBase64,
+          caption,
+          likes: 0,
+          comments: [],
+          createdAt: serverTimestamp()
+        });
+        pendingPhotoBase64 = "";
+        document.getElementById("photoPreviewModal").classList.remove("open");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Pubblica nel Feed 🚀";
+      }
+    });
+
+    // Dedica
+    document.getElementById("fabWriteBtn").addEventListener("click", () => {
+      if (!userProfile || !isValidFullName(userProfile.fullName)) {
+        enforceIdentityCheck();
+        return;
+      }
+      document.getElementById("dedicaTextInput").value = "";
+      document.getElementById("dedicaModal").classList.add("open");
+    });
+
+    document.getElementById("publishDedicaBtn").addEventListener("click", async () => {
+      const text = document.getElementById("dedicaTextInput").value.trim();
+      if (!text) return;
+      const btn = document.getElementById("publishDedicaBtn");
+      btn.disabled = true;
+      btn.textContent = "Invio...";
+
+      try {
+        await addDoc(postsCol, {
+          type: "dedica",
+          userId: userProfile.uid,
+          author: userProfile.fullName,
+          avatar: userProfile.avatar || "",
+          text,
+          likes: 0,
+          comments: [],
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("dedicaModal").classList.remove("open");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Invia Dedica 💖";
+      }
+    });
+
+    // FILTRI FEED (TUTTO / FOTO / DEDICHE)
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderFeed();
+      });
+    });
+
+    // LIKE & COMMENTI
+    window.toggleLike = async (postId, currentLikes) => {
+      const alreadyLiked = likedPosts.includes(postId);
+      const nextLikes = alreadyLiked ? Math.max(0, (currentLikes || 1) - 1) : (currentLikes || 0) + 1;
+
+      if (alreadyLiked) {
+        likedPosts = likedPosts.filter(id => id !== postId);
+      } else {
+        likedPosts.push(postId);
+      }
+      localStorage.setItem("sara_liked_posts", JSON.stringify(likedPosts));
+      renderFeed();
+
+      await updateDoc(doc(db, "posts", postId), { likes: nextLikes });
+    };
+
+    window.toggleComments = (postId) => {
+      if (openCommentThreads.has(postId)) {
+        openCommentThreads.delete(postId);
+      } else {
+        openCommentThreads.add(postId);
+      }
+      renderFeed();
+    };
+
+    window.addComment = async (e, postId) => {
+      e.preventDefault();
+      if (!userProfile || !isValidFullName(userProfile.fullName)) {
+        enforceIdentityCheck();
+        return;
+      }
+      const input = document.getElementById(`comment_input_${postId}`);
+      const text = (input.value || "").trim();
+      if (!text) return;
+      input.value = "";
+
+      const post = allPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      const updatedComments = [
+        ...(Array.isArray(post.comments) ? post.comments : []),
+        {
+          id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          userId: userProfile.uid,
+          author: userProfile.fullName,
+          avatar: userProfile.avatar || "",
+          text,
+          createdAt: Date.now()
         }
+      ];
 
-        function renderFeed() {
-            const feedContainer = document.getElementById("main-feed");
-            feedContainer.innerHTML = "";
+      openCommentThreads.add(postId);
+      await updateDoc(doc(db, "posts", postId), { comments: updatedComments });
+    };
 
-            let filtered = allPostsCache.filter(p => {
-                if (activeFilter === 'photos') return p.type === 'photo';
-                if (activeFilter === 'dedications') return p.type === 'dedication';
-                return true;
-            });
+    window.deleteComment = async (postId, commentId) => {
+      const post = allPosts.find(p => p.id === postId);
+      if (!post || !Array.isArray(post.comments)) return;
+      const updated = post.comments.filter(c => c.id !== commentId);
+      await updateDoc(doc(db, "posts", postId), { comments: updated });
+    };
 
-            if (filtered.length === 0) {
-                feedContainer.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-weight:800; font-size: 17px; padding: 50px 0;">Nessun contenuto ancora. Sii il primo a condividere! ✨</div>';
-                return;
-            }
+    window.openLightbox = (src) => {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxModal").classList.add("open");
+    };
 
-            filtered.forEach(p => {
-                const card = document.createElement("div");
-                card.className = "post-card";
+    // RENDER FEED PRINCIPALE
+    function renderFeed() {
+      const container = document.getElementById("feedContainer");
 
-                const initial = (p.userName || "A").charAt(0).toUpperCase();
-                const timeStr = p.createdAt ? new Date(p.createdAt.seconds * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'Adesso';
-                const likesCount = p.likes || 0;
+      // Contatori globali
+      document.getElementById("statPosts").textContent = allPosts.length;
+      const uniqueAuthors = new Set(allPosts.map(p => (p.author || "").trim().toLowerCase()).filter(Boolean));
+      document.getElementById("statUsers").textContent = uniqueAuthors.size;
 
-                let bodyContent = '';
-                if (p.type === 'photo') {
-                    bodyContent = `<img class="post-image" src="${p.imageUrl}" loading="lazy" onclick="openLightbox('${p.imageUrl}', '${(p.text || '').replace(/'/g, "\\'")}')">`;
-                    if (p.text) {
-                        bodyContent += `<div class="post-caption">${p.text}</div>`;
-                    }
-                } else {
-                    bodyContent = `<div class="post-dedication-only">"${p.text}"</div>`;
-                }
+      const filtered = allPosts.filter(p => {
+        const isPhoto = p.type === "photo" || !!p.image;
+        if (currentFilter === "photo") return isPhoto;
+        if (currentFilter === "dedica") return !isPhoto;
+        return true;
+      });
 
-                card.innerHTML = `
-                    <div class="post-header">
-                        <div class="user-info">
-                            <div class="avatar">${initial}</div>
-                            <div class="user-details">
-                                <span class="username">${p.userName || 'Invitato'}</span>
-                                <span class="time">${timeStr}</span>
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nessun ricordo in questa sezione.<br>Scatta una foto o scrivi una dedica a Sara! ✨</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isPhoto = p.type === "photo" || !!p.image;
+        const author = escapeHtml(p.author || "Invitato");
+        const avatarHtml = p.avatar
+          ? `<img src="${p.avatar}" alt="${author}" />`
+          : escapeHtml(getInitials(p.author));
+
+        const likes = p.likes || 0;
+        const isLiked = likedPosts.includes(p.id);
+        const comments = Array.isArray(p.comments) ? p.comments : [];
+        const isCommentsOpen = openCommentThreads.has(p.id);
+
+        const bodyHtml = isPhoto
+          ? `
+            <div class="post-photo-wrap">
+              <img class="post-photo" src="${p.image}" alt="Foto festa" onclick="window.openLightbox('${p.image}')" />
+              ${p.caption ? `<div class="post-caption">${escapeHtml(p.caption)}</div>` : ""}
+            </div>
+          `
+          : `<div class="dedica-box">"${escapeHtml(p.text || p.dedica || "")}"</div>`;
+
+        const commentsHtml = isCommentsOpen
+          ? `
+            <div class="comments-drawer">
+              <div class="comments-list">
+                ${comments.length === 0
+                  ? `<div style="font-size:12px; color:#777; font-weight:600;">Nessun commento ancora. Scrivi il primo!</div>`
+                  : comments.map(c => {
+                      const canDel = userProfile && (
+                        (c.userId && c.userId === userProfile.uid) ||
+                        ((c.author || "").toLowerCase() === userProfile.fullName.toLowerCase())
+                      );
+                      const cAv = c.avatar ? `<img src="${c.avatar}" alt="" />` : escapeHtml(getInitials(c.author));
+                      return `
+                        <div class="comment-item">
+                          <div class="comment-left">
+                            <div class="comment-avatar">${cAv}</div>
+                            <div class="comment-body">
+                              <div class="comment-author">${escapeHtml(c.author)}</div>
+                              <div class="comment-text">${escapeHtml(c.text)}</div>
                             </div>
+                          </div>
+                          ${canDel ? `<button type="button" class="comment-del-btn" onclick="window.deleteComment('${p.id}', '${c.id}')">✕</button>` : ""}
                         </div>
-                    </div>
-                    ${bodyContent}
-                    <div class="post-footer">
-                        <button class="like-btn" onclick="likePost('${p.id}')">❤️ <span>${likesCount}</span></button>
-                    </div>
-                `;
-                feedContainer.appendChild(card);
-            });
-        }
-
-        window.likePost = async function(id) {
-            let likedPosts = JSON.parse(localStorage.getItem("sara_liked_posts") || "[]");
-            if (likedPosts.includes(id)) {
-                alert("Hai già messo un Mi Piace a questo post! ❤️");
-                return;
-            }
-
-            try {
-                const postRef = doc(db, "posts", id);
-                await updateDoc(postRef, { likes: increment(1) });
-                
-                likedPosts.push(id);
-                localStorage.setItem("sara_liked_posts", JSON.stringify(likedPosts));
-            } catch(e) {
-                console.error("Errore like:", e);
-            }
-        };
-
-        window.openLightbox = function(url, caption) {
-            document.getElementById("lightbox-img").src = url;
-            document.getElementById("lightbox-caption").innerText = caption;
-            document.getElementById("lightbox-modal").style.display = "flex";
-        };
-
-        window.handleImageSelect = function(e) {
-            if (!ensureUserIdentified()) return;
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = function(event) {
-                const img = new Image();
-                img.src = event.target.result;
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const MAX = 1000;
-                    let w = img.width, h = img.height;
-                    if (w > h) { if (w > MAX) { h *= MAX/w; w = MAX; } }
-                    else { if (h > MAX) { w *= MAX/h; h = MAX; } }
-
-                    canvas.width = w; canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-
-                    tempCompressedImage = canvas.toDataURL('image/jpeg', 0.75);
-                    document.getElementById("photo-preview-img").src = tempCompressedImage;
-                    document.getElementById("photo-caption-input").value = "";
-                    document.getElementById("char-count").innerText = "0";
-                    document.getElementById("publish-photo-modal").style.display = "flex";
+                      `;
+                    }).join("")
                 }
-            }
-        };
+              </div>
+              <form class="comment-form" onsubmit="window.addComment(event, '${p.id}')">
+                <input type="text" id="comment_input_${p.id}" class="comment-input" placeholder="Scrivi un commento..." maxlength="160" />
+                <button type="submit" class="comment-send">Invia</button>
+              </form>
+            </div>
+          `
+          : "";
 
-        window.updateCharCount = function() {
-            const txt = document.getElementById("photo-caption-input").value;
-            document.getElementById("char-count").innerText = txt.length;
-        };
+        return `
+          <article class="post-card">
+            <div class="post-header">
+              <div class="post-avatar">${avatarHtml}</div>
+              <div class="post-meta">
+                <div class="post-author">${author}</div>
+                <div class="post-time">${formatTime(p.createdAt)}</div>
+              </div>
+            </div>
 
-        window.publishPhoto = async function() {
-            if (!tempCompressedImage) return;
-            const btn = document.getElementById("publish-btn");
-            btn.innerText = "Invio in corso...";
-            btn.disabled = true;
+            ${bodyHtml}
 
-            const caption = document.getElementById("photo-caption-input").value.trim();
+            <div class="post-actions">
+              <button type="button" class="action-pill ${isLiked ? "liked" : ""}" onclick="window.toggleLike('${p.id}', ${likes})">
+                <span>❤️</span>
+                <span>${likes}</span>
+              </button>
 
-            try {
-                await addDoc(collection(db, "posts"), {
-                    type: "photo",
-                    imageUrl: tempCompressedImage,
-                    text: caption,
-                    userName: currentUser,
-                    likes: 0,
-                    createdAt: new Date()
-                });
-                closeModal("publish-photo-modal");
-            } catch (err) {
-                alert("Errore durante la pubblicazione. Riprova.");
-            } finally {
-                btn.innerText = "PUBBLICA";
-                btn.disabled = false;
-                tempCompressedImage = null;
-            }
-        };
+              <button type="button" class="action-pill" onclick="window.toggleComments('${p.id}')">
+                <span>💬</span>
+                <span>${comments.length}</span>
+              </button>
+            </div>
 
-        window.openDedicationModal = function() {
-            if (!ensureUserIdentified()) return;
-            document.getElementById("dedication-modal").style.display = "flex";
-        };
+            ${commentsHtml}
+          </article>
+        `;
+      }).join("");
+    }
 
-        window.publishDedication = async function() {
-            const text = document.getElementById("dedication-text-input").value.trim();
-            if (!text) return;
+    // =========================================================================
+    // AREA RISERVATA SARA (PIN 0000 + MODIFICA PIN + RICERCA + ZIP + PDF)
+    // =========================================================================
+    document.getElementById("openSaraBtn").addEventListener("click", () => {
+      document.getElementById("saraPinInput").value = "";
+      document.getElementById("saraPinError").style.display = "none";
+      document.getElementById("saraPinModal").classList.add("open");
+    });
 
-            try {
-                await addDoc(collection(db, "posts"), {
-                    type: "dedication",
-                    text: text,
-                    userName: currentUser,
-                    likes: 0,
-                    createdAt: new Date()
-                });
-                document.getElementById("dedication-text-input").value = "";
-                closeModal("dedication-modal");
-            } catch (err) {
-                alert("Errore nell'invio della dedica.");
-            }
-        };
+    document.getElementById("unlockSaraBtn").addEventListener("click", () => {
+      const entered = document.getElementById("saraPinInput").value.trim();
+      if (entered === currentSaraPin) {
+        document.getElementById("saraPinModal").classList.remove("open");
+        renderAdminPosts();
+        document.getElementById("saraAdminModal").classList.add("open");
+      } else {
+        document.getElementById("saraPinError").style.display = "block";
+      }
+    });
 
-        window.openMyPostsModal = function() {
-            if (!ensureUserIdentified()) return;
-            renderMyPostsList();
-            document.getElementById("my-posts-modal").style.display = "flex";
-        };
+    document.getElementById("saveNewPinBtn").addEventListener("click", async () => {
+      const newPin = document.getElementById("newSaraPinInput").value.trim();
+      if (newPin.length < 4) {
+        alert("Inserisci un PIN di almeno 4 cifre.");
+        return;
+      }
+      await setDoc(settingsDoc, { pin: newPin }, { merge: true });
+      currentSaraPin = newPin;
+      document.getElementById("newSaraPinInput").value = "";
+      alert(`Nuovo PIN salvato (${newPin})! Ricordalo per i prossimi accessi.`);
+    });
 
-        function renderMyPostsList() {
-            const container = document.getElementById("my-posts-list");
-            container.innerHTML = "";
+    document.querySelectorAll("[data-admin-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-admin-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        adminFilter = btn.dataset.adminFilter;
+        renderAdminPosts();
+      });
+    });
 
-            const myPosts = allPostsCache.filter(p => p.userName === currentUser);
+    document.getElementById("adminSearchInput").addEventListener("input", renderAdminPosts);
 
-            if (myPosts.length === 0) {
-                container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-weight:800; font-size:16px;">Non hai ancora pubblicato nulla.</div>';
-            } else {
-                myPosts.forEach(p => {
-                    const item = document.createElement("div");
-                    item.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:14px; border:2px solid var(--border-dark); border-radius:14px; background:#FFF; box-shadow: 2px 2px 0px var(--border-dark);";
-                    item.innerHTML = `
-                        <div style="font-size:15px; font-weight:800; max-width: 210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                            ${p.type === 'photo' ? '📷 Foto' : '💌 Dedica'}: ${p.text || 'Senza testo'}
-                        </div>
-                        <button style="background:#1A1A1A; color:white; border:none; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; cursor:pointer;" onclick="deleteMyPost('${p.id}')">Elimina</button>
-                    `;
-                    container.appendChild(item);
-                });
-            }
+    document.getElementById("toggleCompactBtn").addEventListener("click", (e) => {
+      adminCompact = !adminCompact;
+      e.target.classList.toggle("active", adminCompact);
+      renderAdminPosts();
+    });
+
+    function renderAdminPosts() {
+      const list = document.getElementById("adminPostsList");
+      list.classList.toggle("compact-grid", adminCompact);
+      const q = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
+
+      const filtered = allPosts.filter(p => {
+        const isPhoto = p.type === "photo" || !!p.image;
+        if (adminFilter === "photo" && !isPhoto) return false;
+        if (adminFilter === "dedica" && isPhoto) return false;
+        if (q) {
+          const hay = `${p.author || ""} ${p.caption || ""} ${p.text || p.dedica || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
+        return true;
+      });
 
-        window.deleteMyPost = async function(id) {
-            if (confirm("Vuoi davvero eliminare questo ricordo?")) {
-                try {
-                    await deleteDoc(doc(db, "posts", id));
-                } catch(e) {
-                    alert("Errore durante l'eliminazione.");
-                }
-            }
-        };
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state" style="padding:20px;">Nessun post trovato.</div>`;
+        return;
+      }
 
-        window.openSaraModal = function() {
-            document.getElementById("sara-login-box").style.display = "block";
-            document.getElementById("sara-panel-box").style.display = "none";
-            document.getElementById("sara-pin-input").value = "";
-            document.getElementById("sara-modal").style.display = "flex";
-        };
+      list.innerHTML = filtered.map(p => {
+        const isPhoto = p.type === "photo" || !!p.image;
+        const text = isPhoto ? (p.caption || "") : (p.text || p.dedica || "");
+        return `
+          <div class="admin-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+              <strong style="font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.author)}</strong>
+              <button type="button" class="btn-danger" onclick="window.adminDeletePost('${p.id}')">Elimina 🗑️</button>
+            </div>
+            ${isPhoto ? `<img src="${p.image}" alt="" />` : ""}
+            ${text ? `<div style="font-size:12px; font-weight:600; color:#333;">${escapeHtml(text)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
 
-        window.checkSaraPin = function() {
-            const entered = document.getElementById("sara-pin-input").value;
-            if (entered === currentSaraPin) {
-                document.getElementById("sara-login-box").style.display = "none";
-                document.getElementById("sara-panel-box").style.display = "block";
-                renderSaraContent();
-            } else {
-                alert("PIN Errato!");
-            }
-        };
+    window.adminDeletePost = async (postId) => {
+      if (!confirm("Eliminare definitivamente questo post dal feed?")) return;
+      await deleteDoc(doc(db, "posts", postId));
+      renderAdminPosts();
+    };
 
-        window.changePin = function() {
-            const newPin = document.getElementById("new-pin-input").value.trim();
-            if (newPin) {
-                currentSaraPin = newPin;
-                localStorage.setItem("sara_app_pin", newPin);
-                alert("PIN aggiornato con successo!");
-                document.getElementById("new-pin-input").value = "";
-            }
-        };
+    // Scarica tutte le foto in ZIP
+    document.getElementById("downloadZipBtn").addEventListener("click", async () => {
+      const photos = allPosts.filter(p => p.type === "photo" || !!p.image);
+      if (photos.length === 0) {
+        alert("Non ci sono ancora foto da scaricare.");
+        return;
+      }
+      const btn = document.getElementById("downloadZipBtn");
+      btn.textContent = "⏳ Creazione ZIP...";
+      btn.disabled = true;
 
-        function renderSaraContent() {
-            const grid = document.getElementById("sara-gallery-grid");
-            grid.innerHTML = "";
-            const photos = allPostsCache.filter(p => p.type === 'photo');
+      try {
+        const zip = new JSZip();
+        photos.forEach((p, idx) => {
+          const base64Data = p.image.split(",")[1];
+          const safeAuthor = (p.author || "Ospite").replace(/[^a-zA-Z0-9_-]/g, "_");
+          zip.file(`${idx + 1}_${safeAuthor}.jpg`, base64Data, { base64: true });
+        });
+        const blob = await zip.generateAsync({ type: "blob" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Foto_18_Sara.zip";
+        a.click();
+        URL.revokeObjectURL(url);
+      } finally {
+        btn.textContent = "📦 Scarica Foto ZIP";
+        btn.disabled = false;
+      }
+    });
 
-            if (photos.length === 0) {
-                grid.innerHTML = '<div style="grid-column: span 2; color:var(--text-muted); font-size:15px; font-weight:800;">Nessuna foto caricata finora.</div>';
-            } else {
-                photos.forEach(p => {
-                    const card = document.createElement("div");
-                    card.className = "admin-photo-card";
-                    card.innerHTML = `
-                        <img src="${p.imageUrl}">
-                        <button style="background:#D97777; color:white; border:none; padding:10px; font-weight:900; font-size:14px; cursor:pointer;" onclick="saraDeletePost('${p.id}')">Elimina Foto 🗑️</button>
-                    `;
-                    grid.appendChild(card);
-                });
-            }
+    // Scarica tutte le dediche in PDF
+    document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+      const dediche = allPosts.filter(p => !(p.type === "photo" || !!p.image));
+      if (dediche.length === 0) {
+        alert("Non ci sono ancora dediche da scaricare.");
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF();
+      let y = 20;
 
-            const dedList = document.getElementById("sara-dedications-list");
-            dedList.innerHTML = "";
-            const dedications = allPostsCache.filter(p => p.type === 'dedication' || (p.type === 'photo' && p.text));
-            
-            if (dedications.length === 0) {
-                dedList.innerHTML = '<div style="color:var(--text-muted); font-size:15px; font-weight:800;">Nessuna dedica scritta finora.</div>';
-            } else {
-                dedications.forEach(d => {
-                    const box = document.createElement("div");
-                    box.className = "sara-dedication-card";
-                    box.innerHTML = `<strong>${d.userName}:</strong> "${d.text}"`;
-                    dedList.appendChild(box);
-                });
-            }
+      docPdf.setFontSize(20);
+      docPdf.text("Dediche - 18° Compleanno di Sara", 15, y);
+      y += 14;
+
+      dediche.forEach((d, idx) => {
+        if (y > 265) {
+          docPdf.addPage();
+          y = 20;
         }
+        docPdf.setFontSize(12);
+        docPdf.setFont(undefined, "bold");
+        docPdf.text(`${idx + 1}. ${d.author || "Invitato"}`, 15, y);
+        y += 6;
 
-        window.saraDeletePost = async function(id) {
-            if (confirm("Sei sicura di voler eliminare questa foto? Verrà rimossa per tutti!")) {
-                try {
-                    await deleteDoc(doc(db, "posts", id));
-                } catch(e) {
-                    alert("Errore durante l'eliminazione della foto.");
-                }
-            }
-        };
+        docPdf.setFont(undefined, "normal");
+        const lines = docPdf.splitTextToSize(`"${d.text || d.dedica || ""}"`, 180);
+        docPdf.text(lines, 15, y);
+        y += lines.length * 6 + 8;
+      });
 
-        window.downloadZipAll = async function() {
-            const photos = allPostsCache.filter(p => p.type === 'photo');
-            if (photos.length === 0) {
-                alert("Non ci sono foto da scaricare!");
-                return;
-            }
+      docPdf.save("Dediche_18_Sara.pdf");
+    });
 
-            const zip = new JSZip();
-            const folder = zip.folder("Foto_Sara_18th");
+    // Chiusura modali
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.remove("open");
+      });
+    });
 
-            photos.forEach((p, idx) => {
-                const b64 = p.imageUrl.split(',')[1];
-                if (b64) folder.file(`Foto_${idx + 1}.jpg`, b64, { base64: true });
-            });
+    // AVVIO LISTENER REAL-TIME FIRESTORE
+    const q = query(postsCol, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      allPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderFeed();
+    });
 
-            const content = await zip.generateAsync({ type: "blob" });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(content);
-            link.download = "Festa_Sara_Tutte_Le_Foto.zip";
-            link.click();
-        };
-
-        window.closeModal = function(id) {
-            document.getElementById(id).style.display = "none";
-        };
-    </script>
+    // Verifica identità all'apertura
+    enforceIdentityCheck();
+  </script>
 </body>
 </html>
