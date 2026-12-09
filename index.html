@@ -753,6 +753,21 @@
       margin-bottom: 12px;
     }
 
+    .admin-counts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--pink-soft);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
     .admin-exports {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1029,6 +1044,12 @@
       </div>
 
       <div class="admin-toolbar">
+        <div class="admin-counts-bar">
+          <span>📸 <span id="adminPhotoCount">0</span> FOTO</span>
+          <span>•</span>
+          <span>💌 <span id="adminDedicheCount">0</span> DEDICHE</span>
+        </div>
+
         <div class="admin-exports">
           <button type="button" class="btn-secondary" id="downloadZipBtn">📦 Scarica Foto ZIP</button>
           <button type="button" class="btn-secondary" id="downloadPdfBtn">📄 Scarica Dediche PDF</button>
@@ -1153,6 +1174,16 @@
       if (!ts) return "Adesso";
       const d = ts.toDate ? ts.toDate() : new Date(ts);
       return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    // Aggiorna contatori foto e dediche nell'Area Sara
+    function updateAdminStats() {
+      const photoCount = allPosts.filter(p => p.type === "photo" || !!p.image).length;
+      const dedicheCount = allPosts.length - photoCount;
+      const photoEl = document.getElementById("adminPhotoCount");
+      const dedicheEl = document.getElementById("adminDedicheCount");
+      if (photoEl) photoEl.textContent = photoCount;
+      if (dedicheEl) dedicheEl.textContent = dedicheCount;
     }
 
     // Compressione immagini (leggera per avatar, bilanciata per foto feed)
@@ -1606,6 +1637,7 @@
       document.getElementById("statPosts").textContent = allPosts.length;
       const uniqueAuthors = new Set(allPosts.map(p => (p.author || "").trim().toLowerCase()).filter(Boolean));
       document.getElementById("statUsers").textContent = uniqueAuthors.size;
+      updateAdminStats();
 
       const filtered = allPosts.filter(p => {
         const isPhoto = p.type === "photo" || !!p.image;
@@ -1718,6 +1750,7 @@
       const entered = document.getElementById("saraPinInput").value.trim();
       if (entered === currentSaraPin) {
         document.getElementById("saraPinModal").classList.remove("open");
+        updateAdminStats();
         renderAdminPosts();
         document.getElementById("saraAdminModal").classList.add("open");
       } else {
@@ -1755,6 +1788,7 @@
     });
 
     function renderAdminPosts() {
+      updateAdminStats();
       const list = document.getElementById("adminPostsList");
       list.classList.toggle("compact-grid", adminCompact);
       const q = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
